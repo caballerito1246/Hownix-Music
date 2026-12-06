@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Hownix</string>
+    <string name="chooser_title_audio">Seleccionar música o MP4</string>
+    <string name="chooser_title_image">Seleccionar imagen de ícono</string>
+    <string name="chooser_title_folder">Seleccionar carpeta de música</string>
+    <string name="notification_channel_name">Reproducción de música</string>
+    <string name="notification_channel_desc">Controles y estado de reproducción en la Isla Dinámica y barra de notificaciones</string>
+</resources>

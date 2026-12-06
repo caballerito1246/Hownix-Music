@@ -1,0 +1,6 @@
+{
+  "name": "Hownix",
+  "description": "Reproductor de música Hownix multiidioma con soporte MP3, MP4, WAV, OGG, M4A y carpetas, ecualizador de 5 bandas, mini reproductor, temas UI de Google y Liquid Glass, respaldo en Google Drive (Saves music's) e ícono personalizable.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
