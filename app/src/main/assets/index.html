@@ -1245,7 +1245,7 @@
 
     .color-mode-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px;
     }
 
@@ -1312,6 +1312,33 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .transparency-custom-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .transparency-num-input {
+      width: 92px;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-2);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .transparency-num-input:focus {
+      border-color: var(--accent);
     }
 
     .icon-presets-grid {
@@ -2666,23 +2693,35 @@
           </div>
         </div>
 
-        <!-- Apariencia: Modo Claro / Modo Oscuro -->
+        <!-- Apariencia: Tema del sistema / Modo Claro / Modo Oscuro -->
         <div class="settings-block">
           <div>
-            <h3 style="margin: 0; font-size: 1.02rem;">Apariencia</h3>
-            <p class="section-sub" style="margin-top: 2px;">Elige entre modo claro u oscuro (adapta la interfaz y el ícono predeterminado)</p>
+            <h3 id="settingsAppearanceTitle" style="margin: 0; font-size: 1.02rem;">Apariencia</h3>
+            <p id="settingsAppearanceSub" class="section-sub" style="margin-top: 2px;">Por defecto sigue la configuración del celular (claro u oscuro automático)</p>
           </div>
 
           <div class="color-mode-grid" role="radiogroup" aria-label="Modo de color">
-            <button type="button" id="colorModeLightBtn" class="color-mode-btn selected" data-color-choice="light">
+            <button type="button" id="colorModeSystemBtn" class="color-mode-btn selected" data-color-choice="system">
+              <span class="color-mode-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18V4a8 8 0 0 1 0 16z"/>
+                </svg>
+              </span>
+              <span>
+                <div id="colorModeSystemTitle" style="font-weight: 700; font-size: 0.94rem;">Tema del sistema</div>
+                <div id="colorModeSystemSub" class="section-sub">Automático según el celular</div>
+              </span>
+            </button>
+
+            <button type="button" id="colorModeLightBtn" class="color-mode-btn" data-color-choice="light">
               <span class="color-mode-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
                 </svg>
               </span>
               <span>
-                <div style="font-weight: 700; font-size: 0.94rem;">Modo claro</div>
-                <div class="section-sub">Superficies luminosas y nítidas</div>
+                <div id="colorModeLightTitle" style="font-weight: 700; font-size: 0.94rem;">Modo claro</div>
+                <div id="colorModeLightSub" class="section-sub">Superficies luminosas y nítidas</div>
               </span>
             </button>
 
@@ -2693,8 +2732,8 @@
                 </svg>
               </span>
               <span>
-                <div style="font-weight: 700; font-size: 0.94rem;">Modo oscuro</div>
-                <div class="section-sub">Estilo nocturno e ícono oscuro</div>
+                <div id="colorModeDarkTitle" style="font-weight: 700; font-size: 0.94rem;">Modo oscuro</div>
+                <div id="colorModeDarkSub" class="section-sub">Estilo nocturno e ícono oscuro</div>
               </span>
             </button>
           </div>
@@ -2749,11 +2788,11 @@
           </div>
 
           <div class="transparency-control-card">
-            <input type="range" id="transparencySlider" class="range-slider" min="0" max="85" step="1" value="0" aria-label="Nivel de transparencia" />
+            <input type="range" id="transparencySlider" class="range-slider" min="0" max="100" step="1" value="0" aria-label="Nivel de transparencia" />
             <div class="transparency-scale-labels">
               <span id="transparencyMinLbl">Sólido (0%)</span>
-              <span id="transparencyMidLbl">Equilibrado</span>
-              <span id="transparencyMaxLbl">Máxima (85%)</span>
+              <span id="transparencyMidLbl">Equilibrado (50%)</span>
+              <span id="transparencyMaxLbl">Transparente (100%)</span>
             </div>
             <div class="transparency-presets-row" role="group" aria-label="Ajustes rápidos de transparencia">
               <button type="button" id="btnTransparencyAuto" class="preset-pill active" data-transparency-preset="auto">Auto</button>
@@ -2761,6 +2800,13 @@
               <button type="button" class="preset-pill" data-transparency-preset="25">25%</button>
               <button type="button" class="preset-pill" data-transparency-preset="50">50%</button>
               <button type="button" class="preset-pill" data-transparency-preset="75">75%</button>
+              <button type="button" class="preset-pill" data-transparency-preset="100">100%</button>
+            </div>
+            <div class="transparency-custom-row">
+              <span id="transparencyCustomLbl" style="font-size: 0.84rem; font-weight: 700;">Personalizado (0 - 100%):</span>
+              <input type="number" id="transparencyCustomInput" class="transparency-num-input" min="0" max="100" step="1" inputmode="numeric" placeholder="0 - 100" aria-label="Número personalizado de transparencia" />
+              <span style="font-size: 0.86rem; font-weight: 700; color: var(--text-secondary);">%</span>
+              <button type="button" id="btnApplyTransparencyCustom" class="btn-pill tonal" style="min-height: 38px;">Aplicar</button>
             </div>
           </div>
         </div>
@@ -3171,7 +3217,7 @@
          =================================================================== */
       const STORAGE_KEYS = {
         theme: "rm_ui_theme_v1",
-        colorMode: "rm_color_mode_v1",
+        colorMode: "hownix_color_mode_v2",
         language: "hownix_lang_v1",
         welcomeDone: "hownix_welcome_done_v1",
         iconPreset: "rm_app_icon_preset_v1",
@@ -3230,12 +3276,23 @@
           settingsSub: "Personaliza el idioma, la apariencia, el tema de interfaz y el ícono de Hownix",
           settingsLangTitle: "Idioma",
           settingsLangSub: "Elige el idioma de toda la aplicación Hownix",
+          settingsAppearanceTitle: "Apariencia",
+          settingsAppearanceSub: "Por defecto sigue la configuración del celular (claro u oscuro automático)",
+          colorModeSystemTitle: "Tema del sistema",
+          colorModeSystemSub: "Automático según el celular",
+          colorModeLightTitle: "Modo claro",
+          colorModeLightSub: "Superficies luminosas y nítidas",
+          colorModeDarkTitle: "Modo oscuro",
+          colorModeDarkSub: "Estilo nocturno e ícono oscuro",
           settingsTransparencyTitle: "Transparencia",
           settingsTransparencySub: "Ajusta qué tan translúcidos se ven los paneles, tarjetas y controles",
           transparencyMinLbl: "Sólido (0%)",
-          transparencyMidLbl: "Equilibrado",
-          transparencyMaxLbl: "Máxima (85%)",
+          transparencyMidLbl: "Equilibrado (50%)",
+          transparencyMaxLbl: "Transparente (100%)",
+          transparencyCustomLbl: "Personalizado (0 - 100%):",
+          transparencyApplyBtn: "Aplicar",
           transparencyAutoWord: "Auto",
+          transparencyCustomWord: "Personalizado",
           accountTitle: "Cuenta y Respaldo",
           accountSub: "Conecta tu cuenta de Google, respalda en «Saves music's», exporta tu cuenta y activa notificaciones",
           driveTitle: "Google Drive (Saves music's)",
@@ -3287,12 +3344,23 @@
           settingsSub: "Customize language, appearance, UI theme, and the Hownix app icon",
           settingsLangTitle: "Language",
           settingsLangSub: "Choose the language for the entire Hownix app",
+          settingsAppearanceTitle: "Appearance",
+          settingsAppearanceSub: "Follows your device theme by default (automatic light or dark)",
+          colorModeSystemTitle: "System theme",
+          colorModeSystemSub: "Automatic from device",
+          colorModeLightTitle: "Light mode",
+          colorModeLightSub: "Bright and crisp surfaces",
+          colorModeDarkTitle: "Dark mode",
+          colorModeDarkSub: "Night style and dark icon",
           settingsTransparencyTitle: "Transparency",
           settingsTransparencySub: "Adjust how translucent panels, cards, and controls appear",
           transparencyMinLbl: "Solid (0%)",
-          transparencyMidLbl: "Balanced",
-          transparencyMaxLbl: "Max (85%)",
+          transparencyMidLbl: "Balanced (50%)",
+          transparencyMaxLbl: "Transparent (100%)",
+          transparencyCustomLbl: "Custom (0 - 100%):",
+          transparencyApplyBtn: "Apply",
           transparencyAutoWord: "Auto",
+          transparencyCustomWord: "Custom",
           accountTitle: "Account & Backup",
           accountSub: "Link Google, back up to «Saves music's», export your account, and enable notifications",
           driveTitle: "Google Drive (Saves music's)",
@@ -3344,12 +3412,23 @@
           settingsSub: "Personalize idioma, aparência, tema da interface e ícone do Hownix",
           settingsLangTitle: "Idioma",
           settingsLangSub: "Escolha o idioma de todo o aplicativo Hownix",
+          settingsAppearanceTitle: "Aparência",
+          settingsAppearanceSub: "Por padrão segue o tema do celular (claro ou escuro automático)",
+          colorModeSystemTitle: "Tema do sistema",
+          colorModeSystemSub: "Automático do dispositivo",
+          colorModeLightTitle: "Modo claro",
+          colorModeLightSub: "Superfícies claras e nítidas",
+          colorModeDarkTitle: "Modo escuro",
+          colorModeDarkSub: "Estilo noturno e ícone escuro",
           settingsTransparencyTitle: "Transparência",
           settingsTransparencySub: "Ajuste o quão translúcidos ficam os painéis, cartões e controles",
           transparencyMinLbl: "Sólido (0%)",
-          transparencyMidLbl: "Equilibrado",
-          transparencyMaxLbl: "Máxima (85%)",
+          transparencyMidLbl: "Equilibrado (50%)",
+          transparencyMaxLbl: "Transparente (100%)",
+          transparencyCustomLbl: "Personalizado (0 - 100%):",
+          transparencyApplyBtn: "Aplicar",
           transparencyAutoWord: "Auto",
+          transparencyCustomWord: "Personalizado",
           accountTitle: "Conta e Backup",
           accountSub: "Conecte o Google, salve em «Saves music's», exporte sua conta e ative notificações",
           driveTitle: "Google Drive (Saves music's)",
@@ -3401,12 +3480,23 @@
           settingsSub: "Personnalisez la langue, l'apparence, le thème et l'icône Hownix",
           settingsLangTitle: "Langue",
           settingsLangSub: "Choisissez la langue de toute l'application Hownix",
+          settingsAppearanceTitle: "Apparence",
+          settingsAppearanceSub: "Suit le thème de l'appareil par défaut (clair ou sombre automatique)",
+          colorModeSystemTitle: "Thème du système",
+          colorModeSystemSub: "Automatique selon l'appareil",
+          colorModeLightTitle: "Mode clair",
+          colorModeLightSub: "Surfaces lumineuses et nettes",
+          colorModeDarkTitle: "Mode sombre",
+          colorModeDarkSub: "Style nocturne et icône sombre",
           settingsTransparencyTitle: "Transparence",
           settingsTransparencySub: "Ajustez la translucidité des panneaux, cartes et contrôles",
           transparencyMinLbl: "Solide (0%)",
-          transparencyMidLbl: "Équilibré",
-          transparencyMaxLbl: "Max (85%)",
+          transparencyMidLbl: "Équilibré (50%)",
+          transparencyMaxLbl: "Transparent (100%)",
+          transparencyCustomLbl: "Personnalisé (0 - 100%) :",
+          transparencyApplyBtn: "Appliquer",
           transparencyAutoWord: "Auto",
+          transparencyCustomWord: "Personnalisé",
           accountTitle: "Compte et Sauvegarde",
           accountSub: "Connectez Google, sauvegardez dans «Saves music's», exportez votre compte et activez les notifications",
           driveTitle: "Google Drive (Saves music's)",
@@ -3759,8 +3849,8 @@
         isMiniPlayer: false,
         showMp4Video: false,
         theme: "google",
-        colorMode: "light",
-        transparency: null, // null = automático por tema, o número 0..85
+        colorMode: "system", // "system" | "light" | "dark"
+        transparency: null, // null = automático por tema, o número 0..100
         language: "es",
         welcomeDone: false,
         pendingWelcomeCloseOnPerm: false,
@@ -4725,22 +4815,47 @@
       /* ===================================================================
          TEMAS, MODO CLARO/OSCURO E ÍCONO ADAPTATIVO DE LA APLICACIÓN
          =================================================================== */
-      function getThemeLabel(themeId, colorMode = state.colorMode) {
-        const themeName = themeId === "liquid-glass" ? "UI de Liquid Glass" : "UI de Google";
-        const modeName = colorMode === "dark" ? "Oscuro" : "Claro";
-        return `${themeName} · ${modeName}`;
+      let systemDarkOverride = null;
+
+      function detectSystemIsDark() {
+        if (window.AndroidMediaBridge && typeof window.AndroidMediaBridge.isSystemDarkMode === "function") {
+          try {
+            return Boolean(window.AndroidMediaBridge.isSystemDarkMode());
+          } catch (_) {
+            // Continuar con media query del navegador
+          }
+        }
+        if (systemDarkOverride !== null) return Boolean(systemDarkOverride);
+        return Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
       }
 
-      function getIconVariantLabel(themeId, colorMode) {
-        if (themeId === "liquid-glass") {
-          return colorMode === "dark" ? "Liquid Glass Oscuro" : "Liquid Glass Claro";
+      function getEffectiveColorMode(pref = state.colorMode) {
+        if (pref === "dark") return "dark";
+        if (pref === "light") return "light";
+        return detectSystemIsDark() ? "dark" : "light";
+      }
+
+      function getThemeLabel(themeId, colorModePref = state.colorMode) {
+        const themeName = themeId === "liquid-glass" ? "UI de Liquid Glass" : "UI de Google";
+        const effectiveMode = getEffectiveColorMode(colorModePref);
+        const modeText = effectiveMode === "dark" ? "Oscuro" : "Claro";
+        if (colorModePref === "system") {
+          return `${themeName} · Sistema (${modeText})`;
         }
-        return colorMode === "dark" ? "Google Oscuro" : "Google Claro";
+        return `${themeName} · ${modeText}`;
+      }
+
+      function getIconVariantLabel(themeId, colorModePref = state.colorMode) {
+        const effectiveMode = getEffectiveColorMode(colorModePref);
+        if (themeId === "liquid-glass") {
+          return effectiveMode === "dark" ? "Liquid Glass Oscuro" : "Liquid Glass Claro";
+        }
+        return effectiveMode === "dark" ? "Google Oscuro" : "Google Claro";
       }
 
       function getEffectiveTransparencyPercent(themeId = state.theme) {
         if (state.transparency !== null && Number.isFinite(Number(state.transparency))) {
-          return Math.max(0, Math.min(85, Math.round(Number(state.transparency))));
+          return Math.max(0, Math.min(100, Math.round(Number(state.transparency))));
         }
         return themeId === "liquid-glass" ? 45 : 0;
       }
@@ -4749,12 +4864,24 @@
         const rootStyle = document.documentElement.style;
         const pct = getEffectiveTransparencyPercent(themeId);
         const slider = document.getElementById("transparencySlider");
+        const customInput = document.getElementById("transparencyCustomInput");
         const chip = document.getElementById("transparencyValueChip");
         const isAuto = state.transparency === null;
+        const presetValues = [0, 25, 50, 75, 100];
+        const isCustomNum = !isAuto && !presetValues.includes(pct);
 
         if (slider) slider.value = String(pct);
+        if (customInput && document.activeElement !== customInput) {
+          customInput.value = String(pct);
+        }
         if (chip) {
-          chip.textContent = isAuto ? `${t("transparencyAutoWord")} · ${pct}%` : `${pct}%`;
+          if (isAuto) {
+            chip.textContent = `${t("transparencyAutoWord")} · ${pct}%`;
+          } else if (isCustomNum) {
+            chip.textContent = `${t("transparencyCustomWord")} · ${pct}%`;
+          } else {
+            chip.textContent = `${pct}%`;
+          }
         }
 
         document.querySelectorAll("[data-transparency-preset]").forEach((btn) => {
@@ -4776,10 +4903,10 @@
         }
 
         const factor = pct / 100;
-        const alpha1 = Math.max(0.14, 1 - factor * 0.96);
-        const alpha2 = Math.max(0.08, 1 - factor * 1.04);
-        const alpha3 = Math.max(0.20, 1 - factor * 0.84);
-        const alphaHover = Math.min(0.96, alpha1 + 0.14);
+        const alpha1 = Math.max(0, 1 - factor);
+        const alpha2 = Math.max(0, 1 - factor * 1.05);
+        const alpha3 = Math.max(0.08, 1 - factor * 0.90);
+        const alphaHover = Math.max(0.10, Math.min(0.96, alpha1 + 0.12));
 
         if (colorMode === "dark") {
           if (themeId === "liquid-glass") {
@@ -4794,7 +4921,7 @@
             rootStyle.setProperty("--surface-3", `rgba(47, 51, 61, ${alpha3.toFixed(3)})`);
             rootStyle.setProperty("--surface-hover", `rgba(56, 61, 74, ${alphaHover.toFixed(3)})`);
             if (pct > 0) {
-              const meshAlpha = (0.14 + factor * 0.24).toFixed(3);
+              const meshAlpha = (0.16 + factor * 0.30).toFixed(3);
               rootStyle.setProperty(
                 "--bg-mesh",
                 `radial-gradient(circle at 16% 16%, rgba(138, 180, 248, ${meshAlpha}) 0%, transparent 45%), radial-gradient(circle at 84% 82%, rgba(96, 165, 250, ${meshAlpha}) 0%, transparent 48%), linear-gradient(150deg, #111318 0%, #171d29 100%)`
@@ -4803,7 +4930,7 @@
               rootStyle.setProperty("--bg-mesh", "none");
             }
           }
-          rootStyle.setProperty("--border-subtle", `rgba(255, 255, 255, ${(0.12 + factor * 0.16).toFixed(3)})`);
+          rootStyle.setProperty("--border-subtle", `rgba(255, 255, 255, ${(0.12 + factor * 0.18).toFixed(3)})`);
           rootStyle.setProperty("--specular-highlight", pct > 8 ? "inset 0 1px 0 rgba(255, 255, 255, 0.22)" : "none");
         } else {
           rootStyle.setProperty("--surface-1", `rgba(255, 255, 255, ${alpha1.toFixed(3)})`);
@@ -4811,15 +4938,15 @@
             rootStyle.setProperty("--surface-2", `rgba(255, 255, 255, ${alpha2.toFixed(3)})`);
             rootStyle.setProperty("--surface-3", `rgba(255, 255, 255, ${alpha3.toFixed(3)})`);
             rootStyle.setProperty("--surface-hover", `rgba(255, 255, 255, ${alphaHover.toFixed(3)})`);
-            rootStyle.setProperty("--border-subtle", `rgba(255, 255, 255, ${(0.56 + factor * 0.26).toFixed(3)})`);
+            rootStyle.setProperty("--border-subtle", `rgba(255, 255, 255, ${(0.52 + factor * 0.24).toFixed(3)})`);
             rootStyle.removeProperty("--bg-mesh");
           } else {
             rootStyle.setProperty("--surface-2", `rgba(237, 242, 250, ${alpha2.toFixed(3)})`);
             rootStyle.setProperty("--surface-3", `rgba(225, 232, 245, ${alpha3.toFixed(3)})`);
             rootStyle.setProperty("--surface-hover", `rgba(232, 238, 249, ${alphaHover.toFixed(3)})`);
-            rootStyle.setProperty("--border-subtle", `rgba(148, 163, 184, ${(0.28 + (1 - factor) * 0.18).toFixed(3)})`);
+            rootStyle.setProperty("--border-subtle", `rgba(148, 163, 184, ${(0.26 + (1 - factor) * 0.18).toFixed(3)})`);
             if (pct > 0) {
-              const meshAlpha = (0.18 + factor * 0.28).toFixed(3);
+              const meshAlpha = (0.18 + factor * 0.34).toFixed(3);
               rootStyle.setProperty(
                 "--bg-mesh",
                 `radial-gradient(circle at 16% 14%, rgba(26, 115, 232, ${meshAlpha}) 0%, transparent 45%), radial-gradient(circle at 84% 84%, rgba(96, 165, 250, ${meshAlpha}) 0%, transparent 48%), linear-gradient(150deg, #eef4fc 0%, #e4ecfa 100%)`
@@ -4834,32 +4961,35 @@
         if (pct <= 0) {
           rootStyle.setProperty("--glass-blur", "none");
         } else {
-          const blurPx = Math.round(4 + (pct / 85) * 20);
-          const satPct = Math.round(115 + (pct / 85) * 55);
+          const blurPx = Math.round(4 + (pct / 100) * 18);
+          const satPct = Math.round(115 + (pct / 100) * 55);
           rootStyle.setProperty("--glass-blur", `blur(${blurPx}px) saturate(${satPct}%)`);
         }
       }
 
       function syncAppearance(persist = true) {
         const normalizedTheme = state.theme === "liquid-glass" ? "liquid-glass" : "google";
-        const normalizedMode = state.colorMode === "dark" ? "dark" : "light";
+        const normalizedPref = (state.colorMode === "light" || state.colorMode === "dark") ? state.colorMode : "system";
+        const effectiveMode = getEffectiveColorMode(normalizedPref);
         state.theme = normalizedTheme;
-        state.colorMode = normalizedMode;
+        state.colorMode = normalizedPref;
 
         document.documentElement.setAttribute("data-theme", normalizedTheme);
-        document.documentElement.setAttribute("data-color-mode", normalizedMode);
+        document.documentElement.setAttribute("data-color-mode", effectiveMode);
 
         document.getElementById("themeBtnGoogle").classList.toggle("selected", normalizedTheme === "google");
         document.getElementById("themeBtnGlass").classList.toggle("selected", normalizedTheme === "liquid-glass");
-        document.getElementById("colorModeLightBtn").classList.toggle("selected", normalizedMode === "light");
-        document.getElementById("colorModeDarkBtn").classList.toggle("selected", normalizedMode === "dark");
+        const sysBtn = document.getElementById("colorModeSystemBtn");
+        if (sysBtn) sysBtn.classList.toggle("selected", normalizedPref === "system");
+        document.getElementById("colorModeLightBtn").classList.toggle("selected", normalizedPref === "light");
+        document.getElementById("colorModeDarkBtn").classList.toggle("selected", normalizedPref === "dark");
 
-        applyTransparencyVariables(normalizedTheme, normalizedMode);
+        applyTransparencyVariables(normalizedTheme, effectiveMode);
 
         const track = state.tracks[state.currentIndex];
         document.getElementById("headerSubtitle").textContent = track
-          ? `${track.title} · ${getThemeLabel(normalizedTheme, normalizedMode)}`
-          : `Listo para reproducir · ${getThemeLabel(normalizedTheme, normalizedMode)}`;
+          ? `${track.title} · ${getThemeLabel(normalizedTheme, normalizedPref)}`
+          : `Listo para reproducir · ${getThemeLabel(normalizedTheme, normalizedPref)}`;
 
         applyAppIcon(false);
 
@@ -4867,7 +4997,7 @@
 
         if (window.AndroidMediaBridge) {
           if (typeof window.AndroidMediaBridge.onAppearanceChanged === "function") {
-            window.AndroidMediaBridge.onAppearanceChanged(normalizedTheme, normalizedMode);
+            window.AndroidMediaBridge.onAppearanceChanged(normalizedTheme, effectiveMode);
           } else if (typeof window.AndroidMediaBridge.onThemeChanged === "function") {
             window.AndroidMediaBridge.onThemeChanged(normalizedTheme);
           }
@@ -4880,9 +5010,16 @@
       }
 
       function applyColorMode(mode, persist = true) {
-        state.colorMode = mode === "dark" ? "dark" : "light";
+        state.colorMode = (mode === "dark" || mode === "light") ? mode : "system";
         syncAppearance(persist);
       }
+
+      window.__onSystemColorSchemeChanged = function(isDark) {
+        systemDarkOverride = Boolean(isDark);
+        if (state.colorMode === "system") {
+          syncAppearance(false);
+        }
+      };
 
       function applyAppIcon(persist = true) {
         const headerSlot = document.getElementById("headerAppIcon");
@@ -4892,6 +5029,7 @@
         const artworkSlot = document.getElementById("artworkIconSlot");
         const faviconEl = document.getElementById("app-favicon");
         const statusLabel = document.getElementById("iconStatusLabel");
+        const effectiveMode = getEffectiveColorMode(state.colorMode);
 
         let faviconUrl = "";
         let labelText = "";
@@ -4907,12 +5045,12 @@
           labelText = "Ícono actual: Logo personalizado";
         } else {
           const preset = ICON_PRESETS.find((p) => p.id === state.iconPreset) || ICON_PRESETS[0];
-          const headerSvg = buildPresetIconSvg(preset.id, state.theme, state.colorMode);
-          const miniSvg = buildPresetIconSvg(preset.id, state.theme, state.colorMode);
-          const diSvg = buildPresetIconSvg(preset.id, state.theme, state.colorMode);
-          const welcomeSvg = buildPresetIconSvg(preset.id, state.theme, state.colorMode);
-          const artworkSvg = buildPresetIconSvg(preset.id, state.theme, state.colorMode);
-          const faviconSvg = buildPresetIconSvg(preset.id, state.theme, state.colorMode);
+          const headerSvg = buildPresetIconSvg(preset.id, state.theme, effectiveMode);
+          const miniSvg = buildPresetIconSvg(preset.id, state.theme, effectiveMode);
+          const diSvg = buildPresetIconSvg(preset.id, state.theme, effectiveMode);
+          const welcomeSvg = buildPresetIconSvg(preset.id, state.theme, effectiveMode);
+          const artworkSvg = buildPresetIconSvg(preset.id, state.theme, effectiveMode);
+          const faviconSvg = buildPresetIconSvg(preset.id, state.theme, effectiveMode);
 
           headerSlot.innerHTML = headerSvg;
           miniSlot.innerHTML = miniSvg;
@@ -4953,9 +5091,10 @@
       function renderIconPresets() {
         const grid = document.getElementById("iconPresetsGrid");
         grid.innerHTML = "";
+        const effectiveMode = getEffectiveColorMode(state.colorMode);
         ICON_PRESETS.forEach((preset) => {
           const isSelected = !state.iconCustomDataUrl && state.iconPreset === preset.id;
-          const thumbSvg = buildPresetIconSvg(preset.id, state.theme, state.colorMode);
+          const thumbSvg = buildPresetIconSvg(preset.id, state.theme, effectiveMode);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = `icon-preset-btn${isSelected ? " selected" : ""}`;
@@ -5180,13 +5319,23 @@
         setText("settingsMainSub", "settingsSub");
         setText("settingsLangTitle", "settingsLangTitle");
         setText("settingsLangSub", "settingsLangSub");
+        setText("settingsAppearanceTitle", "settingsAppearanceTitle");
+        setText("settingsAppearanceSub", "settingsAppearanceSub");
+        setText("colorModeSystemTitle", "colorModeSystemTitle");
+        setText("colorModeSystemSub", "colorModeSystemSub");
+        setText("colorModeLightTitle", "colorModeLightTitle");
+        setText("colorModeLightSub", "colorModeLightSub");
+        setText("colorModeDarkTitle", "colorModeDarkTitle");
+        setText("colorModeDarkSub", "colorModeDarkSub");
         setText("settingsTransparencyTitle", "settingsTransparencyTitle");
         setText("settingsTransparencySub", "settingsTransparencySub");
         setText("transparencyMinLbl", "transparencyMinLbl");
         setText("transparencyMidLbl", "transparencyMidLbl");
         setText("transparencyMaxLbl", "transparencyMaxLbl");
+        setText("transparencyCustomLbl", "transparencyCustomLbl");
+        setText("btnApplyTransparencyCustom", "transparencyApplyBtn");
         setText("btnTransparencyAuto", "transparencyAutoWord");
-        applyTransparencyVariables(state.theme, state.colorMode);
+        applyTransparencyVariables(state.theme, getEffectiveColorMode(state.colorMode));
 
         const accTitle = document.querySelector("#tab-account .section-title");
         if (accTitle) accTitle.textContent = t("accountTitle");
@@ -5486,11 +5635,13 @@
 
           if (data.appearance) {
             state.theme = data.appearance.theme === "liquid-glass" ? "liquid-glass" : "google";
-            state.colorMode = data.appearance.colorMode === "dark" ? "dark" : "light";
+            state.colorMode = (data.appearance.colorMode === "dark" || data.appearance.colorMode === "light")
+              ? data.appearance.colorMode
+              : "system";
             if (data.appearance.transparency === null || data.appearance.transparency === undefined) {
               state.transparency = null;
             } else if (Number.isFinite(Number(data.appearance.transparency))) {
-              state.transparency = Math.max(0, Math.min(85, Math.round(Number(data.appearance.transparency))));
+              state.transparency = Math.max(0, Math.min(100, Math.round(Number(data.appearance.transparency))));
             }
             if (data.appearance.language && I18N[data.appearance.language]) {
               state.language = data.appearance.language;
@@ -5592,7 +5743,7 @@
           if (state.transparency === null || !Number.isFinite(Number(state.transparency))) {
             localStorage.removeItem(STORAGE_KEYS.transparency);
           } else {
-            localStorage.setItem(STORAGE_KEYS.transparency, String(Math.max(0, Math.min(85, Math.round(Number(state.transparency))))));
+            localStorage.setItem(STORAGE_KEYS.transparency, String(Math.max(0, Math.min(100, Math.round(Number(state.transparency))))));
           }
         } catch (_) {
           // Ignorar si localStorage no está disponible o lleno
@@ -5605,11 +5756,13 @@
           state.theme = (savedTheme === "google" || savedTheme === "liquid-glass") ? savedTheme : "google";
 
           const savedColorMode = localStorage.getItem(STORAGE_KEYS.colorMode);
-          state.colorMode = (savedColorMode === "light" || savedColorMode === "dark") ? savedColorMode : "light";
+          state.colorMode = (savedColorMode === "light" || savedColorMode === "dark" || savedColorMode === "system")
+            ? savedColorMode
+            : "system";
 
           const savedTransparency = localStorage.getItem(STORAGE_KEYS.transparency);
           if (savedTransparency !== null && Number.isFinite(Number(savedTransparency))) {
-            state.transparency = Math.max(0, Math.min(85, Math.round(Number(savedTransparency))));
+            state.transparency = Math.max(0, Math.min(100, Math.round(Number(savedTransparency))));
           } else {
             state.transparency = null;
           }
@@ -5686,7 +5839,8 @@
           }
         } catch (_) {
           state.theme = "google";
-          state.colorMode = "light";
+          state.colorMode = "system";
+          state.transparency = null;
           state.language = "es";
         }
       }
@@ -5724,7 +5878,7 @@
         state.iconPreset = "nota";
         state.iconCustomDataUrl = null;
         state.theme = "google";
-        state.colorMode = "light";
+        state.colorMode = "system";
         state.transparency = null;
         state.searchQuery = "";
         document.getElementById("librarySearch").value = "";
@@ -5742,7 +5896,7 @@
         setMiniPlayer(false);
         switchTab("now-playing");
         renderAccountTab();
-        setStatus("Aplicación restablecida a los valores predeterminados (UI de Google · Claro).", "success");
+        setStatus("Aplicación restablecida a los valores predeterminados (UI de Google · Tema del sistema).", "success");
       }
 
       /* ===================================================================
@@ -6004,7 +6158,14 @@
         setStatus("Ecualizador restablecido a Plano (0 dB)", "info");
       });
 
-      // Apariencia (Claro / Oscuro), Temas e ícono de la aplicación
+      // Apariencia (Tema del sistema / Claro / Oscuro), Temas y Transparencia
+      const sysModeBtn = document.getElementById("colorModeSystemBtn");
+      if (sysModeBtn) {
+        sysModeBtn.addEventListener("click", () => {
+          applyColorMode("system", true);
+          setStatus(`Modo del sistema activado (${getEffectiveColorMode("system") === "dark" ? "Oscuro" : "Claro"}).`, "success");
+        });
+      }
       document.getElementById("colorModeLightBtn").addEventListener("click", () => {
         applyColorMode("light", true);
         setStatus("Modo claro activado.", "success");
@@ -6013,6 +6174,16 @@
         applyColorMode("dark", true);
         setStatus("Modo oscuro activado. Ícono adaptado al estilo oscuro.", "success");
       });
+
+      if (window.matchMedia) {
+        const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+        if (typeof darkMedia.addEventListener === "function") {
+          darkMedia.addEventListener("change", (ev) => {
+            systemDarkOverride = Boolean(ev.matches);
+            if (state.colorMode === "system") syncAppearance(false);
+          });
+        }
+      }
 
       document.getElementById("themeBtnGoogle").addEventListener("click", () => {
         applyTheme("google", true);
@@ -6024,8 +6195,42 @@
       });
 
       document.getElementById("transparencySlider").addEventListener("input", (e) => {
-        state.transparency = Math.max(0, Math.min(85, Math.round(Number(e.target.value) || 0)));
+        state.transparency = Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)));
         syncAppearance(true);
+      });
+
+      const transparencyCustomInput = document.getElementById("transparencyCustomInput");
+      const applyCustomTransparencyValue = (showToastMsg = true) => {
+        const raw = Number(transparencyCustomInput.value);
+        if (!Number.isFinite(raw)) return;
+        const clamped = Math.max(0, Math.min(100, Math.round(raw)));
+        state.transparency = clamped;
+        transparencyCustomInput.value = String(clamped);
+        syncAppearance(true);
+        if (showToastMsg) {
+          setStatus(`Transparencia personalizada ajustada al ${clamped}%.`, "success");
+        }
+      };
+
+      transparencyCustomInput.addEventListener("input", () => {
+        const rawText = transparencyCustomInput.value.trim();
+        if (rawText === "") return;
+        const parsed = Number(rawText);
+        if (!Number.isFinite(parsed)) return;
+        state.transparency = Math.max(0, Math.min(100, Math.round(parsed)));
+        syncAppearance(true);
+      });
+
+      transparencyCustomInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applyCustomTransparencyValue(true);
+          transparencyCustomInput.blur();
+        }
+      });
+
+      document.getElementById("btnApplyTransparencyCustom").addEventListener("click", () => {
+        applyCustomTransparencyValue(true);
       });
 
       document.querySelectorAll("[data-transparency-preset]").forEach((btn) => {
@@ -6035,7 +6240,7 @@
             state.transparency = null;
             setStatus(`Transparencia automática según el tema (${getEffectiveTransparencyPercent()}%).`, "info");
           } else {
-            state.transparency = Math.max(0, Math.min(85, Math.round(Number(val) || 0)));
+            state.transparency = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
             setStatus(`Transparencia ajustada al ${state.transparency}%.`, "success");
           }
           syncAppearance(true);

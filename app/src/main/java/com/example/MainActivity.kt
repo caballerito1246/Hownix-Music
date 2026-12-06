@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -154,6 +155,7 @@ class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
+    isDarkAppearance.value = isSystemNightMode()
     createPlaybackNotificationChannel()
     registerMediaActionReceiver()
     registerPickers()
@@ -189,10 +191,20 @@ class MainActivity : ComponentActivity() {
     }
   }
 
+  override fun onConfigurationChanged(newConfig: Configuration) {
+    super.onConfigurationChanged(newConfig)
+    dispatchJs("window.__onSystemColorSchemeChanged(${isSystemNightMode(newConfig)});")
+  }
+
   override fun onResume() {
     super.onResume()
     appUpdateHelper.onResumeCheck()
+    dispatchJs("window.__onSystemColorSchemeChanged(${isSystemNightMode()});")
     dispatchJs("window.__onAudioOutputDevicesChanged(${JSONObject.quote(audioOutputHelper.getSnapshotJson())});")
+  }
+
+  private fun isSystemNightMode(config: Configuration = resources.configuration): Boolean {
+    return (config.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
   }
 
   override fun onDestroy() {
@@ -1470,9 +1482,18 @@ class MainActivity : ComponentActivity() {
     }
 
     @JavascriptInterface
+    fun isSystemDarkMode(): Boolean {
+      return isSystemNightMode()
+    }
+
+    @JavascriptInterface
     fun onAppearanceChanged(themeId: String, colorMode: String) {
       runOnUiThread {
-        isDarkAppearance.value = (colorMode == "dark")
+        isDarkAppearance.value = when (colorMode) {
+          "dark" -> true
+          "light" -> false
+          else -> isSystemNightMode()
+        }
       }
     }
 
